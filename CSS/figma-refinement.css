@@ -1,0 +1,164 @@
+/* Figma Page 1. Desktop content uses the original 0.9 zoom and centered window. */
+@media (min-width: 1101px) {
+  /* FASHION — Figma node 12:154. Category controls and article JS stay live. */
+  body.subpage.fashion-page .subpage-main {
+    padding: 7.5273px 20.511px 57.2222px;
+  }
+  body.subpage.fashion-page .content-window-body {
+    padding: 20.2111px 18.2111px 36.6667px 17.9889px;
+    min-height: 966.6667px;
+  }
+  body.subpage.fashion-page.fashion-player-page .fashion-hero {
+    min-height: 404.3556px !important;
+    padding: 48px !important;
+    margin: 0 !important;
+  }
+  body.subpage.fashion-page .fashion-channel-strip {
+    min-height: 42.6173px;
+    margin: 21.1875px 0 0 !important;
+    transform: none;
+  }
+  body.subpage.fashion-page .fashion-latest {
+    min-height: 435.5556px;
+    margin-top: 6.073px !important;
+  }
+  body.subpage.fashion-page .fashion-latest-heading { padding-bottom: 7px; }
+  body.subpage.fashion-page .fashion-latest-rail { grid-auto-columns: 286px !important; gap: 11.7778px !important; }
+  body.subpage.fashion-page .fashion-latest .fashion-stream-card { border-color: #c72e6c !important; border-top-width: 3px !important; border-radius: 5px !important; }
+  body.subpage.fashion-page .fashion-latest .fashion-stream-cover { height: 158px !important; }
+  body.subpage.fashion-page .fashion-latest .fashion-stream-card-body { min-height: 151px; padding: 10px 11px 20px !important; background: #fff8fa !important; }
+  body.subpage.fashion-page .fashion-latest .fashion-stream-card-body h3 { font-size: 15px !important; line-height: 1.35 !important; }
+
+  /* ABOUT — Figma node 12:528. One column, no side ads. */
+  body.about-page-shell .subpage-main {
+    padding: 20.2161px 20px 79.7839px;
+  }
+  body.about-page-shell .about-window .content-window-body {
+    padding: 18px !important;
+  }
+  body.about-page-shell .about-dashboard-v2 {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas: "profile" "story" !important;
+    gap: 16.6667px !important;
+    padding-top: 9.0761px;
+    align-content: start;
+    align-items: start !important;
+    justify-items: center;
+  }
+  body.about-page-shell .about-dashboard-v2:has(#about-panel-why.is-active) { min-height: 1101.4111px; }
+  body.about-page-shell .profile-deck {
+    width: min(100%, 798.8889px) !important;
+    grid-template-columns: 142px minmax(0,1fr) !important;
+    gap: 18px !important;
+    padding: 12px 18px 8px !important;
+    min-height: 203.3333px !important;
+    border: 1px solid #efc5c5 !important;
+    align-items: start !important;
+  }
+  body.about-page-shell .profile-ticket .profile-motion { width: 142px !important; height: 166px !important; min-height: 166px !important; border: 3px solid #efc5c5 !important; }
+  body.about-page-shell .profile-summary > h2 { margin: 3px 0 10px !important; }
+  body.about-page-shell .profile-summary .profile-facts { grid-template-columns: repeat(4, minmax(0,1fr)) !important; gap: 6px !important; }
+  body.about-page-shell .profile-summary .profile-facts div,
+  body.about-page-shell .profile-summary .profile-facts div:nth-child(even),
+  body.about-page-shell .profile-summary .profile-facts div:last-child { min-height: 54.2222px !important; grid-column: auto !important; }
+  body.about-page-shell .profile-summary .profile-facts dt { min-height: 22px !important; }
+  body.about-page-shell .profile-summary .profile-facts dd { min-height: 30px !important; place-items: center start !important; text-align: left !important; }
+  body.about-page-shell .about-switcher { width: min(100%,366px) !important; margin-top: 7.99px !important; }
+  body.about-page-shell .about-switcher button,
+  body.about-page-shell .about-switcher button:hover,
+  body.about-page-shell .about-switcher button.is-active { min-height: 40px !important; height: 40px !important; }
+  body.about-page-shell .about-sponsor-rail,
+  body.about-page-shell .milk-bottle-card { display: none !important; }
+  body.about-page-shell .about-story-switch {
+    width: min(100%, 956.6667px) !important;
+    margin: 0 !important;
+    border-width: 6.6667px !important;
+    padding: 10px 10px 5.3444px !important;
+    min-height: 0;
+  }
+  body.about-page-shell .about-copy-panel { margin: 0 !important; }
+  body.about-page-shell .about-copy-panel .section-toolbar { min-height: 55.7667px !important; padding: 0 12px !important; }
+  body.about-page-shell .about-copy-panel .section-toolbar h2 { font-family: "Segoe UI", "Yu Gothic", sans-serif !important; font-size: 22.2222px !important; font-weight: 700 !important; letter-spacing: .05em !important; color: #633524 !important; }
+  body.about-page-shell .about-copy-panel .section-toolbar > span { display: none !important; }
+  body.about-page-shell .about-copy-panel .about-body { margin-top: 0 !important; padding: 51.2167px 52px 76.6333px !important; }
+  body.about-page-shell #about-panel-why .about-body { min-height: 758.8889px; }
+  body.about-page-shell .about-story-switch:has(#about-panel-why.is-active) { min-height: 845.5556px; }
+  body.about-page-shell .about-copy-panel .about-body p { font-family: "Segoe UI", "Yu Gothic", sans-serif !important; font-size: 17px !important; line-height: 2 !important; margin: 0 0 24px !important; }
+  body.about-page-shell .about-copy-panel .about-body p:last-child { margin-bottom: 0 !important; }
+  body.about-page-shell .about-copy-panel .about-body .about-quote { width: min(100%,671.6px); margin: 26px auto !important; padding: 18px 20px !important; color: #6e2440 !important; font-weight: 700 !important; background: #ffd5e3 !important; }
+
+  body.subpage.fashion-page.fashion-player-page .fashion-hero h1[data-material-heading="rhinestone"] {
+    --material-frame-width: 411.0222;
+    transform: scaleX(var(--material-fit, 1));
+    transform-origin: left center;
+  }
+
+  body.about-page-shell .about-hero > div {
+    position: relative;
+    top: 9.94px;
+    width: min(100%, 687.7667px);
+  }
+
+  body.about-page-shell .about-hero h1[data-material-heading="paper"] {
+    --material-frame-width: 404.2333;
+    transform: scaleX(var(--material-fit, 1));
+    transform-origin: center;
+  }
+
+  body.about-page-shell .about-lead { max-width: 590px; }
+
+  body.about-page-shell .about-story-switch {
+    position: relative;
+    left: clamp(0px, calc((100% - 956.6667px) / 2), 6.28px);
+  }
+
+  /* WHY uses individual text frames. Minimum sizes allow extra lines when fonts change. */
+  body.about-page-shell #about-panel-why .about-body {
+    display: flex;
+    flex-direction: column;
+    gap: 23.8889px;
+    padding-bottom: 72px !important;
+  }
+
+  body.about-page-shell #about-panel-why .about-body > p {
+    margin: 0 !important;
+    min-height: 68.8889px;
+  }
+
+  body.about-page-shell #about-panel-why .about-body > p:nth-child(2) { min-height: 69.6222px; }
+  body.about-page-shell #about-panel-why .about-body > p:nth-child(4),
+  body.about-page-shell #about-panel-why .about-body > p:nth-child(7) { min-height: 35.1889px; }
+  body.about-page-shell #about-panel-why .about-body > p:nth-child(6) { min-height: 37.037px; }
+
+  body.about-page-shell #about-panel-why .about-body > .about-quote {
+    min-height: 75.2667px;
+    margin: 3.52px auto !important;
+    align-content: center;
+  }
+
+}
+
+/* The same desktop components are used at every width. Scale reading text by the
+   displayed width, for both a narrow browser window and a handheld viewport. */
+body.subpage.fashion-page .fashion-latest-rail { justify-content: safe center; }
+.compact-reading body.about-page-shell .about-copy-panel .about-body p {
+  font-size: calc(14px * var(--compact-font-factor)) !important;
+  line-height: 1.7 !important;
+}
+.compact-reading body.about-page-shell .about-switcher { width: 100% !important; }
+.compact-reading body.about-page-shell .about-switcher button,
+.compact-reading body.about-page-shell .about-switcher button:is(:hover,.is-active) {
+  height: auto !important; min-height: calc(27px * var(--compact-font-factor)) !important;
+}
+.compact-reading body.about-page-shell .about-switcher button span {
+  font-size: calc(10px * var(--compact-font-factor)) !important;
+  line-height: 1.2; white-space: normal; overflow-wrap: anywhere; text-overflow: clip;
+}
+.compact-reading body.subpage.fashion-page .fashion-channel-strip button,
+.compact-reading body.subpage.fashion-page .fashion-channel-strip button.is-active {
+  font: 800 calc(11px * var(--compact-font-factor))/1.15 Arial, sans-serif !important;
+  min-height: calc(27px * var(--compact-font-factor)) !important;
+  letter-spacing: .03em !important; text-shadow: none !important;
+}
+

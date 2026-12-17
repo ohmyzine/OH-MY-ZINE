@@ -8,7 +8,7 @@
 
   const fallbackArticles = [
     {
-      title: "OHMYZINE vs VSH",
+      title: "OHMYZINE vs VHS",
       url: "article-vhs.html",
       category: "FASHION / VHS / CULTURE",
       image: "images/vhs-thumbnail.webp",
@@ -26,64 +26,9 @@
   let articles = fallbackArticles;
   const sharedUi = window.OhMyZineSharedUI ||= {};
 
-  function isPhonePresentation() {
-    return document.documentElement.classList.contains("ohmy-native-phone-stage")
-      || document.documentElement.classList.contains("ohmy-os-stage-frame");
-  }
-
   function getActiveTitlebar() {
-    if (document.documentElement.classList.contains("ohmy-native-phone-stage")) {
-      const phoneTitlebar = document.querySelector(".phone-fashion-header .shared-titlebar");
-      if (phoneTitlebar) return phoneTitlebar;
-    }
-
     return document.querySelector(".desktop-site-titlebar") || document.querySelector(".shared-titlebar");
   }
-
-  function normalizePhoneFashionChrome() {
-    if (!document.documentElement.classList.contains("ohmy-native-phone-stage")) return;
-
-    const phoneHeader = document.querySelector(".phone-fashion-header");
-    if (!phoneHeader) return;
-
-    const brandText = phoneHeader.querySelector(".shared-brand > span")?.textContent?.trim()
-      || "OH_MY_ZINE.EXE";
-    const activeHref = phoneHeader.querySelector(".shared-tabs [aria-current='page']")
-      ?.getAttribute("href");
-
-    phoneHeader.closest(".phone-fashion-base")?.classList.add("shared-app-window");
-
-    /* Exact FASHION phone header markup is the one source for every page. */
-    phoneHeader.innerHTML = `
-      <header class="system-bar subpage-systembar shared-titlebar">
-        <a class="system-title subpage-brand shared-brand" href="index.html">
-          <img class="shared-brand-icon" src="images/oh-my-zine-archive-icon.png?v=magazine3" alt="">
-          <span></span>
-        </a>
-        <div class="system-controls subpage-window-controls shared-window-controls" aria-label="ウィンドウ操作">
-          <button type="button" data-window-action="minimize" aria-label="最小化" aria-pressed="false">—</button>
-          <button type="button" data-window-action="maximize" aria-label="最大化" aria-pressed="false">□</button>
-          <button type="button" data-window-action="close" aria-label="閉じる" aria-pressed="false">×</button>
-        </div>
-      </header>
-
-      <nav class="site-nav subpage-tabs shared-tabs" aria-label="メインメニュー">
-        <a href="index.html">HOME</a>
-        <a href="fashion.html">FASHION</a>
-        <a href="magazine.html">MAGAZINE COLLECTION</a>
-        <a href="photo.html">PHOTO</a>
-        <a href="about.html">ABOUT</a>
-      </nav>
-    `;
-
-    phoneHeader.querySelector(".shared-brand > span").textContent = brandText;
-    if (activeHref) {
-      phoneHeader.querySelector(`.shared-tabs a[href="${activeHref}"]`)
-        ?.setAttribute("aria-current", "page");
-    }
-  }
-
-  normalizePhoneFashionChrome();
 
   function createSharedToolbar() {
     const titlebar = getActiveTitlebar();
@@ -98,10 +43,7 @@
     }
 
     let visitor = actions.querySelector(".shared-visitor-counter");
-    if (isPhonePresentation()) {
-      visitor?.remove();
-      visitor = null;
-    } else if (!visitor) {
+    if (!visitor) {
       visitor = document.createElement("span");
       visitor.className = "shared-visitor-counter";
       visitor.append("VISITOR ");
@@ -150,7 +92,7 @@
 
   async function updateVisitorCount() {
     const counters = document.querySelectorAll("[data-visitor-count]");
-    const showCount = !isPhonePresentation() && counters.length > 0;
+    const showCount = counters.length > 0;
     const totalKey = "oh-my-zine-local-visits";
     const fallbackSessionKey = "oh-my-zine-visitor-counted-v1";
     const globalSessionKey = "oh-my-zine-global-visitor-counted-v1";
@@ -255,7 +197,7 @@
       /* iPhone browsers zoom a scaled page when focus is moved into the
          search field programmatically. Keep the field fully usable, but let
          phone visitors tap it themselves so opening the toolbar never zooms. */
-      if (!document.documentElement.classList.contains("ohmy-native-phone-stage")) {
+      if (window.matchMedia("(pointer: fine)").matches) {
         input?.focus();
       }
     };
@@ -279,7 +221,7 @@
   }
 
   function setupCursor() {
-    if (isPhonePresentation() || !window.matchMedia("(pointer: fine)").matches) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
 
     let cursor = document.querySelector("#soft-cursor");
     if (!cursor) {
@@ -369,6 +311,17 @@
 
         heading.append(letter);
       });
+
+      if (window.ResizeObserver && heading.matches(".fashion-hero h1, .about-hero h1")) {
+        const observer = new ResizeObserver(([entry]) => {
+          const target = parseFloat(getComputedStyle(heading).getPropertyValue("--material-frame-width"));
+          const width = entry.contentRect.width;
+          if (target > 0 && width > 0) {
+            heading.style.setProperty("--material-fit", String(target / width));
+          }
+        });
+        observer.observe(heading);
+      }
     });
   }
 
@@ -559,10 +512,7 @@
     const appWindow = document.querySelector(".shared-app-window");
     if (!appWindow) return;
 
-    const phoneHeader = document.documentElement.classList.contains("ohmy-native-phone-stage")
-      ? document.querySelector(".phone-fashion-header")
-      : null;
-    const controlsRoot = phoneHeader || document.querySelector(".desktop-site-titlebar") || document;
+    const controlsRoot = document.querySelector(".desktop-site-titlebar") || document;
     const minimizeButton = controlsRoot.querySelector('[data-window-action="minimize"], #window-minimize');
     const maximizeButton = controlsRoot.querySelector('[data-window-action="maximize"], #window-maximize');
     const closeButton = controlsRoot.querySelector('[data-window-action="close"], #window-close');

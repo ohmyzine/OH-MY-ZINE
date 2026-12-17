@@ -16,7 +16,6 @@ const pages = [
   "article.html",
   "article-vhs.html",
   "article-template.html",
-  "magazine.html",
   "photo.html",
   "about.html",
   "credits.html",

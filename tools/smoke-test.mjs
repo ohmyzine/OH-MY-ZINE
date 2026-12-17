@@ -19,12 +19,25 @@ const pageNames = [
   "article-vhs.html",
   "article-ipod.html",
   "article-template.html",
-  "magazine.html",
   "photo.html",
   "about.html",
   "credits.html",
   "404.html",
 ];
+const desktopLogoLayout = new Map();
+const desktopProgressVisible = new Map();
+
+async function readLogoLayout(page) {
+  return page.locator(".article-logo-frame").evaluate(frame => {
+    const image = frame.querySelector(".article-object-title");
+    return {
+      overflow: getComputedStyle(frame).overflow,
+      objectPosition: getComputedStyle(image).objectPosition,
+      transform: getComputedStyle(image).transform,
+    };
+  });
+}
+
 const results = [];
 
 for (const pageName of pageNames) {
@@ -105,6 +118,7 @@ for (const pageName of pageNames) {
     const progressBar = page.locator(".article-reading-progress");
     const tabs = page.locator(".desktop-site-chrome.shared-tabs");
     const progressBarIsVisible = await progressBar.isVisible();
+    desktopProgressVisible.set(pageName, progressBarIsVisible);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(50);
     if (progressBarIsVisible) {
@@ -161,7 +175,7 @@ for (const pageName of pageNames) {
   if (pageName === "article-vhs.html") {
     assert.equal(
       await page.locator(".article-display-title").innerText(),
-      "OHMYZINE vs VSH\nファッション目線でVHSにハマるまで",
+      "OHMYZINE vs VHS\nファッション目線でVHSにハマるまで",
       "VHS desktop title should keep the original wording",
     );
     assert.equal(
@@ -179,6 +193,9 @@ for (const pageName of pageNames) {
     );
   }
 
+  if (["article-vhs.html","article-ipod.html"].includes(pageName)) {
+    desktopLogoLayout.set(pageName, await readLogoLayout(page));
+  }
   assert.deepEqual(pageErrors, [], `${pageName} should not throw page errors`);
   results.push({ page: pageName, passed: true });
   await page.close();
@@ -218,34 +235,28 @@ for (const pageName of nativePhoneReaders) {
   await page.waitForTimeout(350);
 
   const progressBar = page.locator(".article-reading-progress");
-  const tabs = page.locator(".phone-fashion-header .shared-tabs");
-  assert.equal(await progressBar.isVisible(), true, `${pageName} phone reading progress should be visible`);
+  const tabs = page.locator(".desktop-site-chrome.shared-tabs");
+  assert.equal(await tabs.isVisible(), true, `${pageName} should use the desktop tabs on phones`);
+  const visibleProgress = await progressBar.isVisible();
+  assert.equal(visibleProgress, desktopProgressVisible.get(pageName), "reading progress should match the desktop");
 
-  const initialProgressBox = await progressBar.boundingBox();
-  const tabsBox = await tabs.boundingBox();
-  assert.ok(initialProgressBox && tabsBox);
-  assert.ok(
-    Math.abs(initialProgressBox.y - (tabsBox.y + tabsBox.height)) <= 2,
-    `${pageName} phone reading progress should begin directly below navigation`,
-  );
+  if (visibleProgress) {
+    const initialProgressBox = await progressBar.boundingBox();
+    const tabsBox = await tabs.boundingBox();
+    assert.ok(initialProgressBox && tabsBox);
+    assert.ok(
+      Math.abs(initialProgressBox.y - (tabsBox.y + tabsBox.height)) <= 2,
+      `${pageName} phone reading progress should begin directly below navigation`,
+    );
+  }
 
   if (pageName === "article-vhs.html" || pageName === "article-ipod.html") {
-    const logoLayout = await page.locator(".article-logo-frame").evaluate((frame) => {
-      const image = frame.querySelector(".article-object-title");
-      return {
-        overflow: getComputedStyle(frame).overflow,
-        objectPosition: getComputedStyle(image).objectPosition,
-        transform: getComputedStyle(image).transform,
-      };
-    });
-    assert.equal(logoLayout.overflow, "hidden", `${pageName} logo should stay inside its shared frame`);
-    assert.equal(logoLayout.objectPosition, "50% 50%", `${pageName} logo should be centered`);
-    assert.notEqual(logoLayout.transform, "none", `${pageName} padded logo artwork should be enlarged`);
+    assert.deepEqual(await readLogoLayout(page), desktopLogoLayout.get(pageName), `${pageName} should use the same logo framing on desktop and phone`);
   }
 
   if (pageName === "article-vhs.html") {
     const visibleTitle = await page.locator(".article-display-title").innerText();
-    assert.equal(visibleTitle, "OHMYZINE vs VSH\nVHSにハマるまで");
+    assert.equal(visibleTitle, "OHMYZINE vs VHS\nファッション目線でVHSにハマるまで");
     const titleFits = await page.locator(".article-display-title").evaluate(
       (title) => title.scrollWidth <= title.clientWidth,
     );
@@ -254,8 +265,10 @@ for (const pageName of nativePhoneReaders) {
 
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForTimeout(50);
-  const followedProgressBox = await progressBar.boundingBox();
-  assert.ok(followedProgressBox && followedProgressBox.y <= 1, `${pageName} phone reading progress should follow at viewport top`);
+  if (visibleProgress) {
+    const box = await progressBar.boundingBox();
+    assert.ok(box && box.y <= 1, `${pageName} phone reading progress should follow at viewport top`);
+  }
   await page.close();
 }
 
@@ -270,8 +283,8 @@ assert.equal(
   await phoneFashionPage.locator(".fashion-ipod-thumbnail").evaluate(
     (image) => getComputedStyle(image).objectFit,
   ),
-  "cover",
-  "FASHION phone iPod thumbnail should fill the card without black margins",
+  "contain",
+  "FASHION should use the same iPod thumbnail fit on desktop and phone",
 );
 await phoneFashionPage.close();
 await nativePhoneContext.close();

@@ -6,9 +6,7 @@
   const recommendationGrid = document.querySelector("#recommendation-grid");
   const shuffleButton = document.querySelector("#recommendation-shuffle");
   const magazineWindow = document.querySelector(".magazine-window");
-  const controlsRoot = document.documentElement.classList.contains("ohmy-native-phone-stage")
-    ? document.querySelector(".phone-fashion-header")
-    : document.querySelector(".desktop-site-titlebar");
+  const controlsRoot = document.querySelector(".desktop-site-titlebar");
   const minimizeButton = controlsRoot?.querySelector('[data-window-action="minimize"], #window-minimize');
   const maximizeButton = controlsRoot?.querySelector('[data-window-action="maximize"], #window-maximize');
   const closeButton = controlsRoot?.querySelector('[data-window-action="close"], #window-close');
@@ -16,7 +14,6 @@
   const closedScreen = document.querySelector("#closed-screen");
   const systemBar = document.querySelector(".system-bar");
   const softCursor = document.querySelector("#soft-cursor");
-  const portalBrand = document.querySelector(".portal-brand");
 
   const fallbackArticles = [
     {
@@ -30,62 +27,6 @@
   ];
 
   let articles = fallbackArticles;
-
-  function setRandomBrandLogo() {
-    if (!portalBrand) {
-      return;
-    }
-
-    const logos = [
-      {
-        src: "images/oh-my-zine-soft-logo.webp",
-        isStacked: false,
-      },
-      {
-        src: "images/oh-my-zine-rough-horizontal.webp",
-        isStacked: false,
-      },
-      {
-        src: "images/oh-my-zine-cookie.webp",
-        isStacked: false,
-      },
-      {
-        src: "images/oh-my-zine-toy.webp",
-        isStacked: false,
-      },
-      {
-        src: "images/oh-my-zine-textile-paper.webp",
-        isStacked: false,
-      },
-    ];
-    let previousIndex = -1;
-
-    try {
-      previousIndex = Number.parseInt(
-        sessionStorage.getItem("oh-my-zine-last-logo") || "-1",
-        10,
-      );
-    } catch (error) {
-      previousIndex = -1;
-    }
-
-    const availableIndexes = logos
-      .map((logo, index) => index)
-      .filter((index) => index !== previousIndex);
-    const selectedIndex = availableIndexes[
-      Math.floor(Math.random() * availableIndexes.length)
-    ] ?? 0;
-    const selectedLogo = logos[selectedIndex];
-
-    portalBrand.src = selectedLogo.src;
-    portalBrand.classList.toggle("is-stacked", selectedLogo.isStacked);
-
-    try {
-      sessionStorage.setItem("oh-my-zine-last-logo", String(selectedIndex));
-    } catch (error) {
-      // The logo still changes when session storage is unavailable.
-    }
-  }
 
   function setWindowMinimized(isMinimized) {
     if (!magazineWindow || !minimizeButton || !maximizeButton) {
@@ -206,14 +147,19 @@
     return card;
   }
 
-  function renderRecommendations() {
+  function renderRecommendations(shuffle = false) {
     if (!recommendationGrid) {
       return;
     }
 
     recommendationGrid.replaceChildren();
 
-    const selected = shuffled(articles).slice(0, 2);
+    const featured = ["article.html", "article-ipod.html"]
+      .map(url => articles.find(article => article.url === url))
+      .filter(Boolean);
+    const selected = shuffle
+      ? shuffled(articles).slice(0, 2)
+      : [...featured, ...articles.filter(article => !featured.includes(article))].slice(0, 2);
     selected.forEach((article) => {
       recommendationGrid.append(createArticleCard(article));
     });
@@ -242,7 +188,11 @@
     renderRecommendations();
   }
 
-  shuffleButton?.addEventListener("click", renderRecommendations);
+  shuffleButton?.addEventListener("click", () => {
+    renderRecommendations(true);
+    shuffleButton.closest("details").open = false;
+    recommendationGrid?.scrollIntoView({ block: "nearest" });
+  });
   minimizeButton?.addEventListener("click", () => {
     setWindowMinimized(!magazineWindow?.classList.contains("is-minimized"));
   });
@@ -257,217 +207,7 @@
   });
   closeButton?.addEventListener("click", closeMagazineWindow);
   reopenButton?.addEventListener("click", reopenMagazineWindow);
-  setRandomBrandLogo();
   loadArticles();
-
-
-  const DB_NAME = "oh-my-zine-photo-cabinet";
-  const STORE_NAME = "photos";
-  const MAX_FILE_SIZE = 12 * 1024 * 1024;
-  const MAX_PHOTOS = 30;
-
-  const photoInput = document.querySelector("#photo-vault-input");
-  const photoImage = document.querySelector("#photo-vault-image");
-  const photoCount = document.querySelector("#photo-count");
-  const photoPrevious = document.querySelector("#photo-previous");
-  const photoNext = document.querySelector("#photo-next");
-  const photoDelete = document.querySelector("#photo-delete");
-  const photoMessage = document.querySelector("#photo-vault-message");
-
-  let savedPhotos = [];
-  let currentPhotoIndex = 0;
-  let currentObjectUrl = "";
-
-  function openPhotoDatabase() {
-    return new Promise((resolve, reject) => {
-      const request = indexedDB.open(DB_NAME, 1);
-
-      request.addEventListener("upgradeneeded", () => {
-        const database = request.result;
-
-        if (!database.objectStoreNames.contains(STORE_NAME)) {
-          database.createObjectStore(STORE_NAME, {
-            keyPath: "id",
-            autoIncrement: true,
-          });
-        }
-      });
-
-      request.addEventListener("success", () => resolve(request.result));
-      request.addEventListener("error", () => reject(request.error));
-    });
-  }
-
-  async function readSavedPhotos() {
-    const database = await openPhotoDatabase();
-
-    return new Promise((resolve, reject) => {
-      const transaction = database.transaction(STORE_NAME, "readonly");
-      const request = transaction.objectStore(STORE_NAME).getAll();
-
-      request.addEventListener("success", () => {
-        database.close();
-        resolve(request.result.sort((a, b) => a.createdAt - b.createdAt));
-      });
-
-      request.addEventListener("error", () => {
-        database.close();
-        reject(request.error);
-      });
-    });
-  }
-
-  async function savePhoto(file) {
-    const database = await openPhotoDatabase();
-
-    return new Promise((resolve, reject) => {
-      const transaction = database.transaction(STORE_NAME, "readwrite");
-      const request = transaction.objectStore(STORE_NAME).add({
-        blob: file,
-        name: file.name,
-        createdAt: Date.now() + Math.random(),
-      });
-
-      request.addEventListener("success", () => resolve(request.result));
-      request.addEventListener("error", () => reject(request.error));
-      transaction.addEventListener("complete", () => database.close());
-    });
-  }
-
-  async function removePhoto(id) {
-    const database = await openPhotoDatabase();
-
-    return new Promise((resolve, reject) => {
-      const transaction = database.transaction(STORE_NAME, "readwrite");
-      const request = transaction.objectStore(STORE_NAME).delete(id);
-
-      request.addEventListener("success", resolve);
-      request.addEventListener("error", () => reject(request.error));
-      transaction.addEventListener("complete", () => database.close());
-    });
-  }
-
-  function showPhotoMessage(message) {
-    if (photoMessage) {
-      photoMessage.textContent = message;
-    }
-  }
-
-  function renderPhoto() {
-    if (!photoImage || !photoCount || !photoPrevious || !photoNext || !photoDelete) {
-      return;
-    }
-
-    if (currentObjectUrl) {
-      URL.revokeObjectURL(currentObjectUrl);
-      currentObjectUrl = "";
-    }
-
-    const hasPhotos = savedPhotos.length > 0;
-    photoPrevious.disabled = !hasPhotos;
-    photoNext.disabled = !hasPhotos;
-    photoDelete.disabled = !hasPhotos;
-
-    if (!hasPhotos) {
-      photoImage.src = "images/free-skater-close.jpg";
-      photoImage.alt = "スケートボードを持つ人の写真";
-      photoCount.textContent = "SAMPLE";
-      return;
-    }
-
-    currentPhotoIndex = Math.min(currentPhotoIndex, savedPhotos.length - 1);
-    const photo = savedPhotos[currentPhotoIndex];
-    currentObjectUrl = URL.createObjectURL(photo.blob);
-    photoImage.src = currentObjectUrl;
-    photoImage.alt = photo.name || "マイフォトキャビネットの写真";
-    photoCount.textContent = `${currentPhotoIndex + 1} / ${savedPhotos.length}`;
-  }
-
-  async function refreshPhotoVault() {
-    try {
-      savedPhotos = await readSavedPhotos();
-      renderPhoto();
-    } catch (error) {
-      showPhotoMessage("このブラウザでは写真を保存できません");
-      console.info("写真倉庫を開けませんでした", error);
-    }
-  }
-
-  photoInput?.addEventListener("change", async (event) => {
-    const selectedFiles = Array.from(event.target.files || []);
-    const remainingSlots = Math.max(0, MAX_PHOTOS - savedPhotos.length);
-    const acceptedFiles = selectedFiles
-      .filter((file) => file.type.startsWith("image/") && file.size <= MAX_FILE_SIZE)
-      .slice(0, remainingSlots);
-
-    if (acceptedFiles.length === 0) {
-      showPhotoMessage("12MB以下の画像を選んでください");
-      event.target.value = "";
-      return;
-    }
-
-    try {
-      for (const file of acceptedFiles) {
-        await savePhoto(file);
-      }
-
-      savedPhotos = await readSavedPhotos();
-      currentPhotoIndex = Math.max(0, savedPhotos.length - acceptedFiles.length);
-      renderPhoto();
-      showPhotoMessage(`写真を${acceptedFiles.length}枚保存しました`);
-    } catch (error) {
-      showPhotoMessage("保存容量が足りない可能性があります");
-      console.info("写真を保存できませんでした", error);
-    }
-
-    event.target.value = "";
-  });
-
-  photoPrevious?.addEventListener("click", () => {
-    if (savedPhotos.length === 0) {
-      return;
-    }
-
-    currentPhotoIndex =
-      (currentPhotoIndex - 1 + savedPhotos.length) % savedPhotos.length;
-    renderPhoto();
-  });
-
-  photoNext?.addEventListener("click", () => {
-    if (savedPhotos.length === 0) {
-      return;
-    }
-
-    currentPhotoIndex = (currentPhotoIndex + 1) % savedPhotos.length;
-    renderPhoto();
-  });
-
-  photoDelete?.addEventListener("click", async () => {
-    const photo = savedPhotos[currentPhotoIndex];
-
-    if (!photo) {
-      return;
-    }
-
-    try {
-      await removePhoto(photo.id);
-      savedPhotos = await readSavedPhotos();
-      currentPhotoIndex = Math.max(0, currentPhotoIndex - 1);
-      renderPhoto();
-      showPhotoMessage("写真を削除しました");
-    } catch (error) {
-      showPhotoMessage("写真を削除できませんでした");
-      console.info("写真を削除できませんでした", error);
-    }
-  });
-
-  window.addEventListener("beforeunload", () => {
-    if (currentObjectUrl) {
-      URL.revokeObjectURL(currentObjectUrl);
-    }
-  });
-
-  refreshPhotoVault();
 })();
 
 (() => {
@@ -477,8 +217,6 @@
   const infoButton = document.querySelector("#magazine-info-button");
   const infoPanel = document.querySelector("#magazine-info-panel");
   const closeButton = document.querySelector("#magazine-close-button");
-  const readButton = document.querySelector("#magazine-read-button");
-  const reviewDrawer = document.querySelector("#magazine-review-drawer");
 
   if (!widget || !closeButton) {
     return;
@@ -498,14 +236,6 @@
     setExpanded(infoButton, infoPanel, expanded);
   });
 
-  readButton?.addEventListener("click", () => {
-    const expanded = readButton.getAttribute("aria-expanded") !== "true";
-    setExpanded(readButton, reviewDrawer, expanded);
-    readButton.querySelector("span").textContent = expanded
-      ? "CLOSE REVIEWS"
-      : "READ REVIEWS";
-    readButton.querySelector("b").textContent = expanded ? "▼" : "▶";
-  });
 
   closeButton.addEventListener("click", () => {
     widget.hidden = true;
