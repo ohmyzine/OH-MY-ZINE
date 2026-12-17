@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="js/os-stage.js?v=20260918-common1"></script>
+  <script src="js/os-stage.js?v=20261216-home-final"></script>
 
   <title>OH MY ZINE | Fashion & Culture</title>
   <meta
@@ -18,11 +18,13 @@
   <meta property="og:description" content="ファッションを入り口に、音楽や時代、その背景にあるカルチャーを読み解くWebメディア。">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" href="images/oh-my-zine-archive-icon.png">
-  <link rel="stylesheet" href="CSS/common.css?v=20260920-cursor1">
-  <link rel="stylesheet" href="CSS/index.css?v=20260822-common-cleanup1">
-  <link rel="stylesheet" href="CSS/common-runtime.min.css?v=20260918-common1">
-  <script src="js/common.js?v=20260920-cursor1" defer></script>
-  <script src="js/home.js?v=20260827-os24" defer></script>
+  <link rel="stylesheet" href="CSS/common.css?v=20261216-home-final">
+  <link rel="stylesheet" href="CSS/index.css?v=20261217-photo-sync">
+  <link rel="stylesheet" href="CSS/shared-ui.css?v=20261216-home-final">
+  <link rel="stylesheet" href="CSS/responsive.css?v=20261216-reviewed1">
+  <script src="js/common.js?v=20261216-home-final" defer></script>
+  <script src="js/home.js?v=20261217-photo-sync" defer></script>
+  <script src="js/photo.js?v=20261217-photo-sync" defer></script>
 
   <style id="home-aqua-final-fix">
     /* =========================================================
@@ -239,7 +241,7 @@
       <nav class="site-nav shared-tabs desktop-site-chrome" aria-label="メインメニュー">
         <a href="index.html" aria-current="page">HOME</a>
         <a href="fashion.html">FASHION</a>
-        <a href="magazine.html">MAGAZINE COLLECTION</a>
+        <a href="https://www.instagram.com/oh_my_zine/" target="_blank" rel="noopener noreferrer" aria-label="MAGAZINE COLLECTION（Instagram）" title="Instagramで見る">MAGAZINE COLLECTION</a>
         <a href="photo.html">PHOTO</a>
         <a href="about.html">ABOUT</a>
       </nav>
@@ -260,7 +262,7 @@
         <nav class="site-nav subpage-tabs shared-tabs" aria-label="メインメニュー">
           <a href="index.html" aria-current="page">HOME</a>
           <a href="fashion.html">FASHION</a>
-          <a href="magazine.html">MAGAZINE COLLECTION</a>
+          <a href="https://www.instagram.com/oh_my_zine/" target="_blank" rel="noopener noreferrer" aria-label="MAGAZINE COLLECTION（Instagram）" title="Instagramで見る">MAGAZINE COLLECTION</a>
           <a href="photo.html">PHOTO</a>
           <a href="about.html">ABOUT</a>
         </nav>
@@ -268,20 +270,18 @@
 
       <div class="shared-page-base home-page-base">
       <section class="portal-banner" aria-label="今号のイントロダクション">
-        <span class="portal-star" aria-hidden="true">★</span>
 
         <div class="portal-copy">
-          <span>OH MY ZINE / ISSUE 001</span>
+          
           <img
             class="portal-brand"
             src="images/oh-my-zine-soft-logo.webp"
             alt="OH MY ZINE"
           >
+          <span>OH MY ZINE / ISSUE 001</span>
           <p>Welcome to your portal to fashion &amp; culture</p>
         </div>
 
-        <span class="portal-star" aria-hidden="true">★</span>
-        <small>FASHION ・ MUSIC ・ CULTURE</small>
       </section>
 
 
@@ -289,26 +289,21 @@
 
         <aside class="left-column">
           <section class="photo-vault" aria-labelledby="photo-vault-title">
-            <img
-              id="photo-vault-image"
-              src="images/free-skater-close.jpg"
-              alt="スケートボードを持つ人の写真"
-            >
-
-            <a id="photo-vault-title" class="cover-label photo-cabinet-link" href="photo.html">
-              MY PHOTO CABINET
+            <a class="photo-preview-link" href="photo.html">
+              <img id="photo-vault-image" alt="">
+              <span id="photo-vault-title" class="cover-label photo-cabinet-link">MY PHOTO CABINET</span>
             </a>
 
             <div class="photo-controls photo-controls-viewer" aria-label="写真の閲覧">
-              <button id="photo-previous" type="button" aria-label="前の写真">←</button>
-              <span id="photo-count">SAMPLE</span>
-              <button id="photo-next" type="button" aria-label="次の写真">→</button>
+              <button id="photo-previous" type="button" disabled aria-label="前の写真">←</button>
+              <span id="photo-count" aria-live="polite">…</span>
+              <button id="photo-next" type="button" disabled aria-label="次の写真">→</button>
             </div>
 
             <p id="photo-vault-message" class="photo-vault-message"></p>
           </section>
           <section class="about-card" id="about">
-            <p class="micro-label">ABOUT THIS ZINE</p>
+            
 
             <h2>服から、音楽と時代を読み解く。</h2>
 
@@ -326,10 +321,6 @@
 
         <section class="center-column">
           <article class="article-card featured-card feature-panel" id="feature">
-            <div class="panel-titlebar">
-              <span>FEATURE_01.HTML</span>
-              <span class="panel-controls" aria-hidden="true">_ □ ×</span>
-            </div>
 
             <div class="feature-body">
               <a class="feature-link" href="article.html">
@@ -341,10 +332,10 @@
                     decoding="async"
                     fetchpriority="high"
                   >
-                  <span class="image-credit">LAYOUT IMAGE</span>
+                  <span class="image-credit">recent articles</span>
                 </div>
 
-                <p class="category-tag">FASHION / MUSIC / CULTURE</p>
+
 
                 <h1>NewJeans「Attention」のファッションを読み解く</h1>
 
@@ -358,13 +349,7 @@
           </article>
 
 
-          <section class="notes-panel" aria-labelledby="random-picks-title">
-            <div class="panel-titlebar">
-              <h2 id="random-picks-title">RANDOM_PICKS.HTML</h2>
-              <button id="recommendation-shuffle" class="shuffle-button" type="button">
-                SHUFFLE ↻
-              </button>
-            </div>
+          <section class="notes-panel" aria-label="おすすめ記事">
 
             <div id="recommendation-grid" class="recommendation-grid" aria-live="polite">
               <p class="recommendation-loading">記事を選んでいます…</p>
@@ -378,6 +363,7 @@
             <div class="magazine-widget-shell" id="magazine-widget-shell">
               <header class="magazine-widget-header">
                 <h2 id="magazine-collection-title">MAGAZINE COLLECTION</h2>
+                <a class="collection-caption" href="https://www.instagram.com/oh_my_zine/" target="_blank" rel="noopener noreferrer">雑誌コレクションをInstagramで見る ↗</a>
                 <div class="magazine-widget-tools">
                   <button id="magazine-info-button" type="button" aria-label="コレクションの説明を表示" aria-expanded="false">&#9432;</button>
                   <button id="magazine-close-button" type="button" aria-label="コレクションを閉じる">&times;</button>
@@ -391,64 +377,50 @@
               <dl class="magazine-widget-counts">
                 <div>
                   <dt><b>OWNED</b><span>所有</span></dt>
-                  <dd class="is-blue"><strong>042</strong><span>冊</span></dd>
+                  <dd class="is-blue"><strong>???</strong><span>冊</span></dd>
                 </div>
                 <div>
                   <dt><b>REVIEWED</b><span>レビュー済み</span></dt>
-                  <dd class="is-green"><strong>017</strong><span>冊</span></dd>
+                  <dd class="is-green"><strong>000</strong><span>冊</span></dd>
                 </div>
                 <div>
                   <dt><b>TO REVIEW</b><span>未レビュー</span></dt>
-                  <dd class="is-red"><strong>025</strong><span>冊</span></dd>
+                  <dd class="is-red"><strong>???</strong><span>冊</span></dd>
                 </div>
               </dl>
 
-              <button class="magazine-read-button" id="magazine-read-button" type="button" aria-expanded="false" aria-controls="magazine-review-drawer">
-                <span>READ REVIEWS</span><b>▶</b>
-              </button>
-
-              <div class="magazine-review-drawer" id="magazine-review-drawer" hidden>
-                <p><b>01</b><span>Olive</span><small>REVIEW PREPARING</small></p>
-                <p><b>02</b><span>FRUiTS</span><small>COMING SOON</small></p>
-                <p><b>03</b><span>Zipper</span><small>COMING SOON</small></p>
-                <a href="magazine.html">OPEN MAGAZINE COLLECTION →</a>
-              </div>
+              <a class="magazine-read-button" href="https://www.instagram.com/oh_my_zine/" target="_blank" rel="noopener noreferrer" aria-label="雑誌コレクションをInstagramで見る"></a>
             </div>
           </section>
 
           <div class="home-ad-stack" aria-label="OH MY ZINEからのお知らせ">
-            <a class="desktop-pet-card" id="desktop-pet-ad" href="#ohmy-pet" aria-label="OHMY_PET.EXEを起動する">
-              <img
-                src="images/home-ad-desktop-pet.webp"
-                alt="FREE DESKTOP PETと書かれた犬の広告"
-                loading="lazy"
-                decoding="async"
-              >
-            </a>
 
-            <div class="x-account-card" aria-label="Xアカウントは準備中です">
+
+            <a class="x-account-card" href="https://x.com/joniomania?s=11" target="_blank" rel="noopener noreferrer" aria-label="Xで @joniomania を見る">
               <img
                 src="images/home-ad-x-account.webp"
                 alt="X"
                 loading="lazy"
                 decoding="async"
               >
-            </div>
+            </a>
           </div>
 
-          <figure class="hanging-keychain hanging-keychain-layered" aria-hidden="true">
-            <img class="keychain-charm keychain-swing-layer" src="images/home-keychain-dog-layer.webp?v=22" alt="">
-            <img class="keychain-eyelet keychain-eyelet-only" src="images/home-keychain-eyelet-only.webp?v=22" alt="">
-            <img class="keychain-eyelet keychain-eyelet-front" src="images/home-keychain-front-cover.webp?v=23-clean" alt="">
-          </figure>
+
         </aside>
 
       </div>
 
 
       <footer class="window-footer">
-        <span>ISSUE 001 / 2026</span>
-        <a href="credits.html">PHOTO CREDITS</a>
+        <details class="issue-menu">
+          <summary title="号のメニューを開く" aria-label="ISSUE 001 / 2026 メニュー">ISSUE 001 / 2026</summary>
+          <div class="issue-menu-items">
+            <button id="recommendation-shuffle" type="button">おすすめ記事をシャッフル</button>
+            <button id="desktop-pet-ad" type="button">OHMY_PET.EXE を起動</button>
+            <a href="credits.html">PHOTO CREDITS</a>
+          </div>
+        </details>
       </footer>
 
       </div>
